@@ -1,0 +1,6 @@
+Employee_ID,Project,Hours_Billed,Rate_Charged,Employee_Name,Hours_Worked,Rate_per_Hour,Max_Hours_Per_Week,Flags,Status
+101,A,40,20,Alice,40,20,40,OK,OK
+102,A,40,22,Bob,38,20,40,"RATE_MISMATCH (cobrado $22/h, contrato $20/h); OVERBILLING (facturado 40h, trabajado 38h)",ERROR
+103,B,50,25,Charlie,45,25,40,"OVERBILLING (facturado 50h, trabajado 45h); CONTRACT_VIOLATION (facturado 50h, máximo 40h)",ERROR
+104,B,42,25,Diana,42,25,40,"CONTRACT_VIOLATION (facturado 42h, máximo 40h)",ERROR
+105,C,36,28,Eve,36,30,35,"RATE_MISMATCH (cobrado $28/h, contrato $30/h); CONTRACT_VIOLATION (facturado 36h, máximo 35h)",ERROR

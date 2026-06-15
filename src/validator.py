@@ -8,13 +8,10 @@ def load_data():
 
 
 def validate_billing(timesheet, contracts, billing):
-    # Unimos billing con timesheet para tener horas trabajadas
-    merged = billing.merge(timesheet, on=["Employee_ID", "Project"])
     
-    # Unimos con contracts para tener tarifa y máximo de horas
+    merged = billing.merge(timesheet, on=["Employee_ID", "Project"])
     merged = merged.merge(contracts, on="Project")
     
-    # Revisamos cada fila y acumulamos los errores encontrados
     def detect_flags(row):
         flags = []
         
