@@ -1,0 +1,21 @@
+# Virtual Environment
+venv/
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# VSCode
+.vscode/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Outputs
+data/output/
+
+# OS
+.DS_Store
+Thumbs.db
