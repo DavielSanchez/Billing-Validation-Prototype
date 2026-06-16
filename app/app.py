@@ -308,6 +308,7 @@ if timesheet_file and contracts_file and billing_file:
                 "Contract_Rate": st.column_config.NumberColumn("Contract Rate", width="small"),
                 "Rate_Charged": st.column_config.NumberColumn("Rate Charged", width="small"),
                 "Max_Hours_Per_Week": st.column_config.NumberColumn("Max Hrs/Week", width="small"),
+                "Financial_Impact": st.column_config.NumberColumn("Impact ($)", width="small", format="$%.2f"),
                 "Status": st.column_config.TextColumn("Status", width="small"),
             }
         )
