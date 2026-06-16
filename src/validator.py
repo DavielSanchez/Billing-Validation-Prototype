@@ -23,7 +23,7 @@ VALIDATION_RULES = [
 OUTPUT_COLS = [
     "Employee_ID", "Employee_Name", "Project",
     "Hours_Worked", "Max_Hours_Per_Week", "Contract_Rate",
-    "Hours_Billed", "Rate_Charged", "Flags", "Status"
+    "Hours_Billed", "Rate_Charged", "Financial_Impact", "Flags", "Status"
 ]
 
 
@@ -46,6 +46,7 @@ def build_missing_row(billing_row, flags_combined):
         "Hours_Worked":       None,
         "Max_Hours_Per_Week": None,
         "Contract_Rate":      None,
+        "Financial_Impact":   None,
         "Hours_Billed":       billing_row["Hours_Billed"],
         "Rate_Charged":       billing_row["Rate_Charged"],
         "Flags":              flags_combined,
@@ -83,6 +84,10 @@ def validate_billing(timesheet, contracts, billing):
 
     merged = billing.merge(timesheet, on=["Employee_ID", "Project"])
     merged = merged.merge(contracts, on="Project")
+
+    merged["Financial_Impact"] = (
+        (merged["Rate_Charged"] - merged["Rate_per_Hour"]) * merged["Hours_Billed"]
+    ).round(2)
 
     merged["Flags"]  = merged.apply(detect_flags, axis=1)
     merged["Status"] = merged["Flags"].apply(lambda f: "OK" if f == "OK" else "ERROR")

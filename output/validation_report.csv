@@ -1,7 +1,7 @@
-Employee_ID,Employee_Name,Project,Hours_Worked,Max_Hours_Per_Week,Contract_Rate,Hours_Billed,Rate_Charged,Flags,Status
-101,Alice,A,40,40,20,40,20,OK,OK
-102,Bob,A,38,40,20,40,22,"RATE_MISMATCH (billed $22/h, contract $20/h); OVERBILLING (billed 40h, worked 38h)",ERROR
-103,Charlie,B,45,40,25,50,25,"OVERBILLING (billed 50h, worked 45h); CONTRACT_VIOLATION (billed 50h, max allowed 40h)",ERROR
-104,Diana,B,42,40,25,42,25,"CONTRACT_VIOLATION (billed 42h, max allowed 40h)",ERROR
-105,Eve,C,36,35,30,36,28,"RATE_MISMATCH (billed $28/h, contract $30/h); CONTRACT_VIOLATION (billed 36h, max allowed 35h)",ERROR
-106,ID 106,H,,,,36,28,MISSING_TIMESHEET (no hours worked record found for this employee/project); MISSING_CONTRACT (no contract rules found for this project),ERROR
+Employee_ID,Employee_Name,Project,Hours_Worked,Max_Hours_Per_Week,Contract_Rate,Hours_Billed,Rate_Charged,Financial_Impact,Flags,Status
+101,Alice,A,40,40,20,40,20,0,OK,OK
+102,Bob,A,38,40,20,40,22,80,"RATE_MISMATCH (billed $22/h, contract $20/h); OVERBILLING (billed 40h, worked 38h)",ERROR
+103,Charlie,B,45,40,25,50,25,0,"OVERBILLING (billed 50h, worked 45h); CONTRACT_VIOLATION (billed 50h, max allowed 40h)",ERROR
+104,Diana,B,42,40,25,42,25,0,"CONTRACT_VIOLATION (billed 42h, max allowed 40h)",ERROR
+105,Eve,C,36,35,30,36,28,-72,"RATE_MISMATCH (billed $28/h, contract $30/h); CONTRACT_VIOLATION (billed 36h, max allowed 35h)",ERROR
+106,ID 106,H,,,,36,28,,MISSING_TIMESHEET (no hours worked record found for this employee/project); MISSING_CONTRACT (no contract rules found for this project),ERROR
