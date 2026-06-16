@@ -38,7 +38,7 @@ Automated billing discrepancy detection for enterprise services firms. Cross-ref
 **1. Clone the repository**
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/DavielSanchez/Billing-Validation-Prototype.git
 cd billing-validation-prototype
 ```
 
