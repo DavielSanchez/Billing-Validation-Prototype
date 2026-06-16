@@ -1,23 +1,3 @@
-# from src.validator import load_data
-
-# timesheet, contracts, billing = load_data()
-# print(timesheet)
-# print(contracts)
-# print(billing)
-
-# from src.validator import load_data, validate_billing
-
-# timesheet, contracts, billing = load_data()
-# result = validate_billing(timesheet, contracts, billing)
-# print(result[["Employee_Name", "Project", "Status", "Flags"]])from src.validator import load_data, validate_billing, save_report
-
-# from src.validator import load_data, validate_billing, save_report
-
-# timesheet, contracts, billing = load_data()
-# result = validate_billing(timesheet, contracts, billing)
-# print(result[["Employee_Name", "Project", "Status", "Flags"]])
-# save_report(result)
-
 from src.validator import load_data, validate_billing, save_report
 from src.ai_explainer import explain_errors
 
