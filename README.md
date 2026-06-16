@@ -35,19 +35,37 @@ Automated billing discrepancy detection for enterprise services firms. Cross-ref
 
 ## Setup
 
-**1. Clone and install dependencies**
+**1. Clone the repository**
 
 ```bash
 git clone <repo-url>
 cd billing-validation-prototype
+```
+
+**2. Create and activate virtual environment**
+
+```bash
+# Windows
+python -m venv venv
+venv\Scripts\activate
+
+# macOS/Linux
+python -m venv venv
+source venv/bin/activate
+```
+
+**3. Install dependencies**
+
+```bash
 pip install -r requirements.txt
 ```
 
-**2. Configure environment**
+**4. Configure environment**
 
 ```bash
 cp .env.example .env
 # Edit .env and paste your GEMINI_API_KEY
+# A working API key is provided in the `.env` file included in the delivery email.
 ```
 
 Get a free API key at [https://aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)
@@ -103,6 +121,7 @@ Reads from `data/` and writes results to `output/validation_report.csv`.
 Multiple flags can apply to the same record simultaneously.
 
 **Financial Impact** is calculated as `(Rate_Charged - Contract_Rate) × Hours_Billed`:
+
 - Positive → client is being overcharged
 - Negative → client is being undercharged (also a data integrity concern)
 - Zero with other flags → the error is in hours, not rate
